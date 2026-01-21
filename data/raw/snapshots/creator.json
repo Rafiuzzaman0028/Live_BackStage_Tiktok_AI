@@ -1,0 +1,87 @@
+[
+  {
+    "id": 2001,
+    "user": {
+      "id": 801,
+      "username": "creator_high",
+      "role": "CREATOR",
+      "is_active": true
+    },
+    "manager": 21,
+    "manager_name": "manager_alpha",
+    "estimated_bonus_contribution": 0,
+    "achieved_milestones": ["M1", "M2"],
+    "diamonds": 620000,
+    "valid_go_live_days": 22,
+    "live_duration": 65,
+    "created_at": "2026-01-15T12:00:00Z"
+  },
+  {
+    "id": 2002,
+    "user": {
+      "id": 802,
+      "username": "creator_close_m2",
+      "role": "CREATOR",
+      "is_active": true
+    },
+    "manager": 21,
+    "manager_name": "manager_alpha",
+    "estimated_bonus_contribution": 0,
+    "achieved_milestones": ["M1"],
+    "diamonds": 440000,
+    "valid_go_live_days": 18,
+    "live_duration": 42,
+    "created_at": "2026-01-15T12:00:00Z"
+  },
+  {
+    "id": 2003,
+    "user": {
+      "id": 803,
+      "username": "creator_behind",
+      "role": "CREATOR",
+      "is_active": true
+    },
+    "manager": 21,
+    "manager_name": "manager_alpha",
+    "estimated_bonus_contribution": 0,
+    "achieved_milestones": [],
+    "diamonds": 55000,
+    "valid_go_live_days": 5,
+    "live_duration": 8,
+    "created_at": "2026-01-15T12:00:00Z"
+  },
+  {
+    "id": 2004,
+    "user": {
+      "id": 804,
+      "username": "creator_low_activity",
+      "role": "CREATOR",
+      "is_active": true
+    },
+    "manager": 22,
+    "manager_name": "manager_beta",
+    "estimated_bonus_contribution": 0,
+    "achieved_milestones": [],
+    "diamonds": 120000,
+    "valid_go_live_days": 2,
+    "live_duration": 3,
+    "created_at": "2026-01-15T12:00:00Z"
+  },
+  {
+    "id": 2005,
+    "user": {
+      "id": 805,
+      "username": "creator_average",
+      "role": "CREATOR",
+      "is_active": true
+    },
+    "manager": 22,
+    "manager_name": "manager_beta",
+    "estimated_bonus_contribution": 0,
+    "achieved_milestones": [],
+    "diamonds": 210000,
+    "valid_go_live_days": 12,
+    "live_duration": 28,
+    "created_at": "2026-01-15T12:00:00Z"
+  }
+]
