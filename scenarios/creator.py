@@ -28,36 +28,49 @@ def evaluate_creator_scenarios(contract: dict) -> dict:
         if coins_target > 0 else 0
     )
 
-    # -----------------------------
-    # PERFORMANCE BANDS (CANONICAL)
-    # -----------------------------
+ 
+    # ACHIEVED MILESTONE FLOOR & PERFORMANCE BAND(DAILY)
+
+    achieved_milestone = None
+    if diamonds >= 500_000:
+        achieved_milestone = "M2"
+    elif diamonds >= 150_000:
+        achieved_milestone = "M1"
+    elif diamonds >= 75_000:
+        achieved_milestone = "M0.5"
+
+    milestone_floor = {
+        "M0.5": 75_000,
+        "M1": 150_000,
+        "M2": 500_000
+    }.get(achieved_milestone, 0)
 
     behind_target = (
-        diamonds < coins_target * 0.4
-        or valid_days < 5
-        or hours_total < 8
+        diamonds < max(milestone_floor, coins_target * 0.4)
+        and (valid_days < 5 or hours_total < 8)
     )
+
 
     close_to_target = 85 <= coins_progress_pct < 100
 
     exceeding_target = diamonds >= coins_target * 1.1
 
-    # -----------------------------
+
     # TREND ANALYSIS
-    # -----------------------------
+
 
     declining_vs_last_month = last_month_delta < -10
     improving_trend = last_month_delta > 10
 
-    # -----------------------------
+ 
     # ACTIVITY RISK
-    # -----------------------------
+
 
     low_activity_risk = valid_days < 3 or hours_total < 5
 
-    # -----------------------------
+ 
     # M2 BONUS LOGIC (UNCHANGED)
-    # -----------------------------
+
 
     M2_TARGET = 500_000
     CLOSE_TO_M2_THRESHOLD = 0.85  # 85%

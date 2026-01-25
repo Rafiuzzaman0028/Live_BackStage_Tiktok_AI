@@ -27,7 +27,7 @@ def build_creator_contract(
 
     contracts = []
 
-    # ✅ Backend always sends a LIST of creators
+    # Backend always sends a LIST of creators
     if not isinstance(raw_snapshot, list):
         return contracts
 
@@ -51,7 +51,14 @@ def build_creator_contract(
                 "creator_id": username,
                 "creator_username": username,
                 "manager_id": c.get("manager"),
-                "manager_name": c.get("manager_name", "-")
+                "manager_name": c.get("manager_name", "-"),
+
+                # propagate milestone for daily metrics
+                "performance_milestone": (
+                    c.get("achieved_milestones")[-1]
+                    if c.get("achieved_milestones")
+                    else None
+                )
             },
 
             "today_performance": {
@@ -62,7 +69,8 @@ def build_creator_contract(
             "current_month": {
                 "coins_total": diamonds,
                 "hours_total": live_hours,
-                "valid_days": live_days,
+                "valid_go_live_days": live_days,   
+                "valid_days": live_days,         
                 "diamonds_total": diamonds,
                 "monetary_equivalent": bonus_amount
             },
@@ -109,7 +117,7 @@ def build_creator_contract(
             }
         }
 
-        # ✅ Evaluate creator scenarios
+        # Evaluate creator scenarios
         contract["scenarios"] = evaluate_creator_scenarios(contract)
 
         contracts.append(contract)

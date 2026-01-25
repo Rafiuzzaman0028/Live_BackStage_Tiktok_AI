@@ -1,7 +1,5 @@
-# ===============================
 # Month-Start AI Logic
-# ===============================
-
+from typing import List, Dict
 MILESTONES = {
     "M0.5": 75000,
     "M1": 150000,
@@ -50,9 +48,7 @@ def build_month_start_target(creator: dict) -> dict:
     }
 
 
-# ===============================
 # MAIN Month-Start Runner
-# ===============================
 
 def run_month_start_ai(
     previous_creators: list,
@@ -69,9 +65,8 @@ def run_month_start_ai(
     manager_targets = {}
     welcome_messages = []
 
-    # ---------------------------
     # CREATOR TARGETS
-    # ---------------------------
+ 
     for c in previous_creators:
         creator_input = {
             "creator_id": c["user"]["username"],
@@ -83,27 +78,37 @@ def run_month_start_ai(
         target = build_month_start_target(creator_input)
         creator_targets.append(target)
 
+        historical = c.get("achieved_milestones", [])
+
+        if historical:
+            last_achieved = historical[-1]
+            message = (
+                f"Last month you achieved {last_achieved}. "
+                f"Your new target for this month is {target['target']['diamonds']} diamonds."
+            )
+        else:
+            message = (
+                "Based on last month’s performance, your starting target "
+                f"for this month is {target['target']['diamonds']} diamonds."
+            )
+
         welcome_messages.append({
             "role": "creator",
             "id": target["creator_id"],
             "type": "month_start_target",
-            "message": (
-                f"Last month you achieved {target['performance_milestone']}. "
-                f"Your new target for this month is {target['target']['diamonds']} diamonds."
-            )
+            "message": message
         })
+
 
 
         # Aggregate for manager
         manager_id = target["manager_id"]
         manager_targets.setdefault(manager_id, 0)
         manager_targets[manager_id] += target["target"]["diamonds"]
+     
         
-
-
-    # ---------------------------
     # MANAGER TARGETS
-    # ---------------------------
+
     final_manager_targets = []
 
     for m in previous_managers:

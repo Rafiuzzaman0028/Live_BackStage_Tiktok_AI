@@ -211,5 +211,74 @@ This system is ready for:
 No further logic changes are required.
 
 ---
+---
 
-**END OF DOCUMENT – AI PERFORMANCE SYSTEM v1.0**
+## 9. v1.1.3 – Daily AI Messaging Upgrade (Frozen)
+
+**Status:** ❄️ FROZEN  
+**Release type:** Stable incremental upgrade  
+**Backward compatible:** ✅ Yes (v1.0 inputs & outputs remain valid)
+
+### What changed from v1.0
+
+v1.1.3 introduces **intelligent, metric-aware daily messaging** while preserving
+all canonical contracts defined in v1.0.
+
+No schema-breaking changes were made.
+
+### Key Improvements
+
+#### ✅ Milestone-Aware Daily Logic (Option B)
+- Creators who already achieved a milestone (M0.5 / M1 / M2) are **not falsely flagged**
+- Regression is detected only when:
+  - performance drops below proven level **and**
+  - activity is insufficient
+
+#### ✅ Correct Daily Metrics
+- Daily progress is calculated against the **appropriate milestone target**
+- Percentage-based insights added:
+  - `target_progress_percent`
+  - `expected_progress_percent`
+  - `gap_percent`
+- Activity-days ratio normalized and fixed
+
+#### ✅ Intelligent Messaging (Daily AI Only)
+Creator, Manager, and Admin messages are now:
+- Metric-driven (percentages, ratios)
+- Situation-aware (performance vs activity)
+- Non-static and explainable
+- Deterministic (same input → same output)
+
+Message intelligence is implemented via **rule-based AI scaffolding**  
+(not free-text generative AI), ensuring:
+- consistency
+- scalability (1,000+ creators)
+- zero hallucination risk
+
+#### ✅ No Change To:
+- Month-Start AI logic
+- Input/output schemas
+- Folder structure
+- Scenario thresholds
+- Alert embedding strategy
+
+### Guarantees (v1.1.3)
+
+- Safe for new creators and managers
+- Safe for scale (1,200+ creators, 10–20 managers)
+- No regression from v1.0 behavior
+- Deterministic and auditable
+
+### Versioning Note
+
+v1.1.3 is now the **canonical baseline** for Daily AI behavior.
+
+Any future changes (e.g. Coaching AI, message variation pools)  
+**must be released as v1.2+**.
+
+---
+
+**END OF DOCUMENT – AI PERFORMANCE SYSTEM v1.1.3**
+
+
+
