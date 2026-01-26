@@ -1,0 +1,15 @@
+{
+  "snapshot_time": "2026-01-01T00:00:00Z",
+  "managers": [
+    {
+      "manager_id": 21,
+      "manager_username": "manager_alpha",
+      "team_target_diamonds": 725000
+    },
+    {
+      "manager_id": 22,
+      "manager_username": "manager_beta",
+      "team_target_diamonds": 225000
+    }
+  ]
+}
