@@ -1,0 +1,55 @@
+{
+  "snapshot_time": "2026-01-01T00:00:00Z",
+  "creators": [
+    {
+      "creator_id": "creator_high",
+      "manager_id": 21,
+      "performance_milestone": "M2",
+      "reward_status": "M2",
+      "target": {
+        "milestone": "M2",
+        "diamonds": 500000
+      }
+    },
+    {
+      "creator_id": "creator_close_m2",
+      "manager_id": 21,
+      "performance_milestone": "M1",
+      "reward_status": "M1R",
+      "target": {
+        "milestone": "M1",
+        "diamonds": 150000
+      }
+    },
+    {
+      "creator_id": "creator_behind",
+      "manager_id": 21,
+      "performance_milestone": "M0.5",
+      "reward_status": "M0.5",
+      "target": {
+        "milestone": "M0.5",
+        "diamonds": 75000
+      }
+    },
+    {
+      "creator_id": "creator_low_activity",
+      "manager_id": 22,
+      "performance_milestone": "M0.5",
+      "reward_status": "M0.5",
+      "target": {
+        "milestone": "M0.5",
+        "diamonds": 75000
+      }
+    },
+    {
+      "creator_id": "creator_average",
+      "manager_id": 22,
+      "performance_milestone": "M1",
+      "reward_status": "M1",
+      "target": {
+        "milestone": "M1",
+        "diamonds": 150000
+      }
+    }
+  ]
+}
