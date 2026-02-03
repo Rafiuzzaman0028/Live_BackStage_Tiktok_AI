@@ -3,7 +3,7 @@ from ai.llm_client import run_llm
 
 PROMPT_PATH = Path("ai/prompts/manager.md")
 
-# 🔒 Safe toggle: backend / local can disable LLM anytime
+# Safe toggle: backend / local can disable LLM anytime
 USE_LLM = True
 
 
@@ -20,9 +20,7 @@ def run_manager_ai(manager_contract: dict) -> dict:
 
     scenarios = manager_contract.get("scenarios", {})
 
-    # -------------------------------
-    # ✅ CANONICAL FALLBACK RESPONSES
-    # -------------------------------
+    # CANONICAL FALLBACK RESPONSES
 
     if scenarios.get("team_underperforming"):
         fallback = {
@@ -64,9 +62,8 @@ def run_manager_ai(manager_contract: dict) -> dict:
             }
         }
 
-    # -------------------------------
+
     #  OPTIONAL LLM ENHANCEMENT
-    # -------------------------------
 
     if not USE_LLM:
         return fallback

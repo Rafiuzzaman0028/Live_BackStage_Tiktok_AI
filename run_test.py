@@ -5,9 +5,8 @@ OUTPUT_DIR = "data/processed/notifications"
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 
-# ===============================
 # CREATOR DAILY TEST
-# ===============================
+
 
 from analysis.builder import build_creator_contract
 from ai.engine import run_creator_ai
@@ -25,70 +24,12 @@ contracts = build_creator_contract(
     snapshot_time=SNAPSHOT_TIME
 )
 
-# # ===============================
-# # 🔧 TEST INJECTION: Close-to-M2 scenario
-# # ===============================
-
-# # contracts[0]["current_month"]["diamonds_total"] = 440_000   # 88% of M2
-# # contracts[0]["targets"]["coins_target"] = 500_000
-
-# # contracts[0]["progress"] = {
-# #     "coins_progress_pct": 88.0
-# # }
-
-# # contracts[0]["pace_analysis"] = {
-# #     "on_track_for_target": True
-# # }
-
-# # ===============================
-# # 🔧 TEST INJECTION: Close-to-M2 scenario
-# # ===============================
-
-# for contract in contracts:
-#     if contract["identity"]["creator_id"] == "creator_close_M2":
-#         contract["current_month"]["diamonds_total"] = 440_000
-
-# contracts[0]["targets"]["coins_target"] = 500_000
-
-# contracts[0]["progress"] = {
-#     "coins_progress_pct": 88
-# }
-
-# contracts[0]["pace_analysis"] = {
-#     "on_track_for_target": True
-# }
-
-# # 🔁 IMPORTANT: re-run scenario evaluation AFTER injection
-# from scenarios.creator import evaluate_creator_scenarios
-# contracts[0]["scenarios"] = evaluate_creator_scenarios(contracts[0])
+# TEST INJECTION: Close-to-M2 scenario
 
 
 
-# Run Creator AI for first creator
-# creator_ai = run_creator_ai(contracts[0])
-
-# creator_notification = dispatch_creator_notification(
-#     creator_contract=contracts[0],
-#     ai_output=creator_ai,
-#     snapshot_time=SNAPSHOT_TIME
-# )
-
-# print("\n=== Creator Notification Result ===")
-# print(creator_notification)
-
-# print("\n=== Creator AI Output ===")
-# print(json.dumps(creator_ai, indent=2))
-
-# print("\nCreators processed:", len(contracts))
-# print("\nFirst creator contract:")
-# print(json.dumps(contracts[0], indent=2))
-# print("\nCreator scenarios:")
-# print(contracts[0]["scenarios"])
-
-
-# ===============================
 # MANAGER DAILY TEST
-# ===============================
+
 
 from analysis.manager_builder import build_manager_contract
 from scenarios.manager import evaluate_manager_scenarios
@@ -115,18 +56,12 @@ for manager_name, creators in manager_groups.items():
         snapshot_time=SNAPSHOT_TIME
     )
 
-    # print(f"\n=== Manager ({manager_name}) Notification ===")
-    # print(manager_notification)
-
-    # print("\n=== Manager AI Output ===")
-    # print(json.dumps(manager_ai, indent=2))
 
     manager_contracts.append(manager_contract)
 
 
-# ===============================
 # ADMIN DAILY TEST
-# ===============================
+
 
 from analysis.admin_builder import build_admin_contract
 from scenarios.admin import evaluate_admin_scenarios
@@ -144,46 +79,10 @@ admin_notification = dispatch_admin_notification(
     snapshot_time=SNAPSHOT_TIME
 )
 
-# print("\n=== Admin Notification Result ===")
-# print(admin_notification)
-
-# print("\n=== Admin AI Output ===")
-# print(json.dumps(admin_ai, indent=2))
-
-# ===============================
-# AGGREGATE CREATOR OUTPUT
-# ===============================
-
-# creator_daily_output = {
-#     "snapshot_time": SNAPSHOT_TIME,
-#     "creators": [],
-#     "alerts": []
-# }
-
 creator_daily_output = {
     "snapshot_time": SNAPSHOT_TIME,
     "creators": []
 }
-
-# for contract in contracts:
-#     creator_ai = run_creator_ai(contract)
-
-#     notification = dispatch_creator_notification(
-#         creator_contract=contract,
-#         ai_output=creator_ai,
-#         snapshot_time=SNAPSHOT_TIME
-#     )
-
-#     creator_daily_output["creators"].append({
-#         "creator_id": contract["identity"]["creator_id"],
-#         "summary": creator_ai["summary"],
-#         "reason": creator_ai["reason"],
-#         "suggested_actions": creator_ai["suggested_actions"],
-#         "scenarios": contract["scenarios"]
-#     })
-
-#     if notification:
-#         creator_daily_output["alerts"].append(notification)
 
 from scenarios.creator import evaluate_creator_scenarios
 
@@ -216,15 +115,8 @@ for contract in contracts:
 with open("data/processed/notifications/creator.json", "w") as f:
     json.dump(creator_daily_output, f, indent=2)
 
-# ===============================
-# AGGREGATE MANAGER OUTPUT
-# ===============================
 
-# manager_daily_output = {
-#     "snapshot_time": SNAPSHOT_TIME,
-#     "managers": [],
-#     "alerts": []
-# }
+# AGGREGATE MANAGER OUTPUT
 
 manager_daily_output = {
     "snapshot_time": SNAPSHOT_TIME,
@@ -235,30 +127,6 @@ manager_daily_output = {
 for manager_contract in manager_contracts:
     manager_ai = run_manager_ai(manager_contract)
 
-    # notification = dispatch_manager_notification(
-    #     manager_contract=manager_contract,
-    #     ai_output=manager_ai,
-    #     snapshot_time=SNAPSHOT_TIME
-    # )
-
-#     manager_daily_output["managers"].append({
-# #        "manager_id": manager_contract["identity"]["manager_id"],
-#         "manager_name": manager_contract["identity"]["manager_name"],
-
-#         "manager_name": manager_contract["identity"]["manager_name"],
-#         "summary": manager_ai["summary"],
-#         "reason": manager_ai["reason"],
-#         "team_insight": manager_ai.get("team_insight", {}),
-#         "scenarios": manager_contract["scenarios"]
-#     })
-
-    # manager_daily_output["managers"].append({
-    #     "manager_name": manager_contract["identity"]["manager_name"],
-    #     "summary": manager_ai["summary"],
-    #     "reason": manager_ai["reason"],
-    #     "suggested_actions": manager_ai["suggested_actions"],
-    #     "scenarios": manager_contract["scenarios"]
-    # })
     alert = dispatch_manager_notification(
         manager_contract=manager_contract,
         ai_output=manager_ai,
@@ -275,26 +143,11 @@ for manager_contract in manager_contracts:
     })
 
 
-    # if notification:
-    #     manager_daily_output["alerts"].append(notification)
-
 with open("data/processed/notifications/manager.json", "w") as f:
     json.dump(manager_daily_output, f, indent=2)
 
-# ===============================
 # AGGREGATE ADMIN OUTPUT
-# ===============================
 
-# admin_daily_output = {
-#     "snapshot_time": SNAPSHOT_TIME,
-#     "summary": admin_ai["summary"],
-#     "reason": admin_ai["reason"],
-#     "suggested_actions": admin_ai["suggested_actions"],
-#     "alerts": []
-# }
-
-# if admin_notification:
-#     admin_daily_output["alerts"].append(admin_notification)
 admin_daily_output = {
     "snapshot_time": SNAPSHOT_TIME,
     "summary": admin_ai["summary"],
@@ -306,9 +159,8 @@ admin_daily_output = {
 with open("data/processed/notifications/admin.json", "w") as f:
     json.dump(admin_daily_output, f, indent=2)
 
-# ===============================
+
 # WRITE AGGREGATED OUTPUT FILES
-# ===============================
 
 with open(os.path.join(OUTPUT_DIR, "creator.json"), "w") as f:
     json.dump(creator_daily_output, f, indent=2)

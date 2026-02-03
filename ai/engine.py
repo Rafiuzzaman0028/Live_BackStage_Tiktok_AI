@@ -5,7 +5,7 @@ from analysis.pace import calculate_required_hours_per_day
 
 PROMPT_PATH = Path("ai/prompts/creator.md")
 
-# 🔒 Safe toggle: backend / local can disable LLM anytime
+# Safe toggle: backend / local can disable LLM anytime
 USE_LLM = True
 
 
@@ -23,9 +23,8 @@ def run_creator_ai(contract: dict) -> dict:
 
     scenarios = contract.get("scenarios", {})
 
-    # -------------------------------
-    # ✅ CANONICAL FALLBACK RESPONSES
-    # -------------------------------
+ 
+    #  CANONICAL FALLBACK RESPONSES
 
     if scenarios.get("behind_target"):
         fallback = {
@@ -42,7 +41,7 @@ def run_creator_ai(contract: dict) -> dict:
             }
         }
 
-        # ✅ Close-to-M2 bonus opportunity
+        # Close-to-M2 bonus opportunity
     elif scenarios.get("bonus_opportunity"):
         required_hours = calculate_required_hours_per_day(contract)
 
@@ -102,9 +101,8 @@ def run_creator_ai(contract: dict) -> dict:
             }
         }
 
-    # -------------------------------
-    # 🤖 OPTIONAL LLM ENHANCEMENT
-    # -------------------------------
+  
+    #  OPTIONAL LLM ENHANCEMENT
 
     if not USE_LLM:
         return fallback
