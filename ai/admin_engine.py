@@ -3,7 +3,7 @@ from ai.llm_client import run_llm
 
 PROMPT_PATH = Path("ai/prompts/admin.md")
 
-# 🔒 Safe toggle: backend / local can disable LLM anytime
+#  Safe toggle: backend / local can disable LLM anytime
 USE_LLM = True
 
 
@@ -20,9 +20,8 @@ def run_admin_ai(admin_contract: dict) -> dict:
 
     scenarios = admin_contract.get("scenarios", {})
 
-    # -------------------------------
-    # ✅ CANONICAL FALLBACK RESPONSES
-    # -------------------------------
+
+    #  CANONICAL FALLBACK RESPONSES
 
     if scenarios.get("agency_at_risk"):
         fallback = {

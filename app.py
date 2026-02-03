@@ -288,30 +288,6 @@ def run_daily_ai(payload: DailyRequest):
 
         gap_percent = target_progress_percent - expected_progress_percent
 
-        # targets = contract.get("targets", {})
-
-        # min_live_days = (
-        #     targets.get("min_live_days")
-        #     or targets.get("required_live_days")
-        #     or targets.get("min_days")
-        #     or 0
-        # )
-
-        # expected_live_days_by_today = (
-        #     (day_of_month / total_days_in_month) * min_live_days
-        # )
-
-        # valid_go_live_days = (
-        #     contract.get("activity", {}).get("valid_go_live_days")
-        #     or contract.get("valid_go_live_days")
-        #     or 0
-        # )
-
-        # activity_days_ratio = (
-        #     valid_go_live_days / expected_live_days_by_today
-        #     if expected_live_days_by_today > 0 else 0
-        # )
-
 
         targets = contract.get("targets", {})
 
@@ -375,9 +351,6 @@ def run_daily_ai(payload: DailyRequest):
     manager_groups = {}
 
     for c in creator_contracts:
-        #manager_id = c["identity"]["manager_id"]
-
-        # manager_id fallback resolution
         manager_id = (
             c["identity"].get("manager_id")
             or c["identity"].get("manager")
@@ -411,9 +384,9 @@ def run_daily_ai(payload: DailyRequest):
         # Inject manager_id AFTER building the contract (safe)
         m_contract["identity"]["manager_id"] = manager_id
         m_contract["scenarios"] = evaluate_manager_scenarios(m_contract)
-        # -----------------------------
+
         # MANAGER METRICS (v1.1.2)
-        # -----------------------------
+
         total_creators = len(group["creators"])
 
         creators_behind = sum(
